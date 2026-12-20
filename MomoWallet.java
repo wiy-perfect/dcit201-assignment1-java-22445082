@@ -41,6 +41,15 @@ public class MomoWallet{
         return true;
     }
 
+    public boolean transfer(MomoWallet to, double amount, String pin){
+        if (to == null || to.ownerName == this.ownerName){
+            System.out.print("Error! Retry transaction with correct details");
+            return false;
+        }
+        this.withdraw(amount, pin);
+        return true;
+    }
+
     public boolean changePin(String oldPin, String newPin){
         if(this.pin == oldPin && newPin.length()==4){
             this.pin = newPin;
@@ -53,7 +62,31 @@ public class MomoWallet{
 
     }
 
+    public String getOwnerName(){
+        return ownerName;
+    }
+
+    public String getPhoneNumber(){
+        return phoneNumber;
+    }
+
+    public double getBalance(){
+        return balance;
+    }
     
+    public int getTransactionCount(){
+        return transactionCount;
+    }
+
+    public String getMaskedPhone(){
+        return phoneNumber.substring(0,3)+ "****" + phoneNumber.substring(7);
+    }
+
+    public String toString(){
+        return ownerName + (getMaskedPhone()) +":" + String.format("%.2f", getBalance());
+    }
+
+
 
     
 
