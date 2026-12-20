@@ -30,9 +30,30 @@ public class MomoWallet{
         return true;
     }
 
+    public boolean withdraw(double amount, String pin){
+        if (this.pin != pin || balance > amount || amount <= 0  || withdrawnToday +amount > DAILY_LIMIT){
+            System.out.println("Error! CHeck the amount or your PIN");
+            return false;
+        }
+        this.balance -= amount;
+        System.out.println("Amount successfully withrawn");
+        transactionCount += 1;
+        return true;
+    }
+
+    public boolean changePin(String oldPin, String newPin){
+        if(this.pin == oldPin && newPin.length()==4){
+            this.pin = newPin;
+            transactionCount += 1;
+            System.out.println("New pin set successfully");
+            return true;
+        }
+        System.out.println("Cannot set new pin.");
+        return false;
+
+    }
+
     
-
-
 
     
 
