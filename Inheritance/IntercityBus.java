@@ -1,3 +1,4 @@
+package Inheritance;
 public class IntercityBus extends Vehicle{
     private String company;
 

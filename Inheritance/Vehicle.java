@@ -1,3 +1,4 @@
+package Inheritance;
 public class Vehicle {
     private final String registrationNumber;
     private int capacity;

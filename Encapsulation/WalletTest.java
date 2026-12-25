@@ -1,3 +1,4 @@
+package Encapsulation;
 public class WalletTest {
     public static void main(String[] args){
         MomoWallet wallet1 = new MomoWallet("Jeffery Konadu", "0244506898", "0786");

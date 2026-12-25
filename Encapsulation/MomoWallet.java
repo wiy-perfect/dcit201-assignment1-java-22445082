@@ -1,3 +1,4 @@
+package Encapsulation;
 public class MomoWallet{
     private String ownerName;
     private final String phoneNumber;

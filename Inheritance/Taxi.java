@@ -1,3 +1,4 @@
+package Inheritance;
 public class Taxi extends Vehicle {
     private boolean airconditioned;
 
