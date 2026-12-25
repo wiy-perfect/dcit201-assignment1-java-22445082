@@ -69,3 +69,52 @@ Kofi Boateng worked 180 hours
 Akosua Owusu sold GHS 30000.00
 Yaw Asante is on a fixed amount
 ```
+
+
+
+### Q4:
+When I tried `new Notification(...)` in main:
+```java
+Notification n = new Notification("0241234567", "Hello");
+```
+the compiler gave this error:
+```
+Abstraction\NotificationTest.java:6: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("0241234567", "Hello");
+                         ^
+1 error
+```
+Notification is declared abstract, so Java does not allow objects of it to be created. It has abstract methods getChannel(), isValidRecipient() and getCost() that have no body. If we could create a plain Notification, calling send() would call these methods and there would be no code to run. Only a subclass that gives a body to all the abstract methods, like SmsNotification, EmailNotification or PushNotification, can be created. A Notification variable can still hold one of those objects, which is how NotificationService keeps them all in one List<Notification>.
+
+Notification is an abstract class because all notifications share real data and code. Every one has a recipient and a message, the same getters, and the same send() method. An abstract class can hold fields, a constructor and finished methods, and the subclasses inherit them. send() is also final so no subclass can change how a notification is sent, only the parts it depends on.
+
+Schedulable is an interface because scheduling is just an extra ability that some notifications have and others do not. SMS and Email can be scheduled but Push cannot. It has no data, only the schedule() method each class must write. A class can extend only one class, but it can implement many interfaces, so SmsNotification can be a Notification and also be Schedulable. If scheduling was put in Notification, PushNotification would be forced to have a schedule() method it does not support.
+
+### Output for question 4:
+```
+[SMS] To: 0241234567
+Message: Lecture moved to 2pm today
+Cost: GHS 0.05
+
+[SMS] To: 0551234567
+Message: Dear students, the DCIT 201 mi...
+Cost: GHS 0.10
+
+[Email] To: kofi.boateng@st.ug.edu.gh
+Message: Your assignment has been grade...
+Cost: GHS 0.00
+
+[Push] To: tok_8f3a9b2c7d
+Message: New announcement from the facu...
+Cost: GHS 0.00
+
+[SMS] Failed: invalid recipient 24123
+
+[Email] Failed: invalid recipient ama.mensah.com
+
+Total cost: GHS 0.15
+
+SMS to 0241234567 scheduled for 2026-01-10 08:00
+SMS to 0551234567 scheduled for 2026-01-10 08:00
+Email to kofi.boateng@st.ug.edu.gh scheduled for 2026-01-10 08:00
+```
