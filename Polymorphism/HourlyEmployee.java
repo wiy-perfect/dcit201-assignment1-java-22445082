@@ -1,3 +1,7 @@
+// Lemuel Nkrumah
+// Student ID: 22445082
+// Question 3: Polymorphism
+
 package Polymorphism;
 
 public class HourlyEmployee extends Employee{
