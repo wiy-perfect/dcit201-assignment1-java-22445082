@@ -1,21 +1,32 @@
-package Inheritance;
-public class Taxi extends Vehicle {
-    private boolean airconditioned;
+// Lemuel Nkrumah
+// Student ID: 22445082
+// Question 2: Inheritance (Transport Fares)
 
-    public Taxi(String reg, double baseFare, boolean airconditioned){
-        super(reg,4, baseFare);
-        this.airconditioned = airconditioned;
+package Inheritance;
+
+public class Taxi extends Vehicle {
+    private boolean airConditioned;
+
+    public Taxi(String reg, double baseFare, boolean airConditioned){
+        super(reg, 4, baseFare);
+        this.airConditioned = airConditioned;
     }
 
     @Override
     public double calculateFare(double km){
         double fare = super.calculateFare(km);
-        return airconditioned ? fare * 1.20 : fare ;
+        if (airConditioned){
+            fare = fare * 1.20;
+        }
+        return fare;
     }
 
-    @Override 
-    public String getRegistrationNumber(){
-        return super.getRegistrationNumber();
+    @Override
+    public String getDetails(){
+        String ac = "No";
+        if (airConditioned){
+            ac = "Yes";
+        }
+        return super.getDetails() + " | A/C: " + ac;
     }
-    
 }
